@@ -108,6 +108,7 @@ build_item_lineage <- function() {
     "contractualist04", "contractualist", "...respects an unspoken promise",
     "contractualist05", "contractualist", "...equal distribution of good and bad",
     "contractualist06", "contractualist", "...violates my ideas of fairness",
+    "contractualist07", "contractualist", "...impedes / supports political rights (removed before Study 3)",
     "hedonism01", "hedonism", "...personally unsatisfactory / satisfactory",
     "hedonism02", "hedonism", "...would be selfish for me to use",
     "hedonism03", "hedonism", "...requires sacrifices in order to use it",
@@ -121,7 +122,7 @@ build_item_lineage <- function() {
     "utilitarian02", "utilitarian", "...minimizes / maximizes benefits for society",
     "utilitarian03", "utilitarian", "...maximizes / minimizes harm for society",
     "utilitarian04", "utilitarian", "...bad / good for society overall",
-    "utilitarian05", "utilitarian", "...OK if justified by consequences for society",
+    "utilitarian05", "utilitarian", "...OK if justified by consequences for society (removed before Study 3)",
     "utilitarian06", "utilitarian", "...least / greatest good for greatest number",
     "utilitarian07", "utilitarian", "...greatest / least ill for greatest number",
     "utilitarian08", "utilitarian", "...negative / positive cost-benefit ratio",
@@ -132,7 +133,7 @@ build_item_lineage <- function() {
     "deontology03", "deontology", "...obliges immoral / moral behaviour",
     "deontology04", "deontology", "...not morally right / morally right",
     "deontology05", "deontology", "...goes against moral rule by which I live",
-    "deontology06", "deontology", "...moral obligation to act otherwise",
+    "deontology06", "deontology", "...moral obligation to act otherwise (removed before Study 3)",
     "deontology07", "deontology", "PROBING: respect in interactions (deleted before Study 3)",
     "deontology08", "deontology", "PROBING: dignity in interactions (deleted before Study 3)",
     "deontology09", "deontology", "...intrinsic value of nature",
@@ -160,12 +161,26 @@ build_item_lineage <- function() {
     deontology11 = "deontology08"
   )
 
+  # Pool utilitarian05 ("justified by consequences") was NOT administered in
+  # Study 3/4; pool utilitarian06-10 were fielded as Study 3 utilitarian05-09
+  # (verified against Online Study Files/3_factor_IRT_Analyses/src/js/globalVar_Scales.js;
+  # see Analyses/5_additionalTests/item_crosswalk/build_item_crosswalk.R).
+  study3_map_util <- c(
+    utilitarian01 = "utilitarian01", utilitarian02 = "utilitarian02",
+    utilitarian03 = "utilitarian03", utilitarian04 = "utilitarian04",
+    utilitarian06 = "utilitarian05", utilitarian07 = "utilitarian06",
+    utilitarian08 = "utilitarian07", utilitarian09 = "utilitarian08",
+    utilitarian10 = "utilitarian09"
+  )
+
   pool_rows %>%
     mutate(
       study3_id = case_when(
         theory == "deontology" & pool_id %in% names(study3_map_deon) ~ study3_map_deon[pool_id],
         theory == "deontology" ~ NA_character_,
-        pool_id == "utilitarian10" ~ NA_character_,
+        theory == "utilitarian" & pool_id %in% names(study3_map_util) ~ study3_map_util[pool_id],
+        theory == "utilitarian" ~ NA_character_,
+        pool_id == "contractualist07" ~ NA_character_,
         pool_id %in% all_study3_items ~ pool_id,
         TRUE ~ NA_character_
       ),
@@ -181,10 +196,13 @@ build_item_lineage <- function() {
         pool_id == "deontology03" ~ "deontology02",
         pool_id == "deontology04" ~ "deontology03",
         pool_id == "deontology05" ~ "deontology04",
-        pool_id == "deontology06" ~ "deontology05",
-        pool_id == "deontology09" ~ "deontology06",
-        pool_id == "deontology11" ~ "deontology07",
-        pool_id %in% c("deontology01", "deontology07", "deontology08", "deontology10") ~ NA_character_,
+        # final set = 39 items (Study 3 purified set = Study 4 Mplus USEVARIABLES)
+        pool_id == "deontology09" ~ "deontology05",
+        pool_id == "deontology11" ~ "deontology06",
+        pool_id %in% c("deontology01", "deontology06", "deontology07", "deontology08", "deontology10") ~ NA_character_,
+        pool_id == "utilitarian05" ~ NA_character_,
+        pool_id == "contractualist07" ~ NA_character_,
+        theory == "utilitarian" ~ study3_map_util[pool_id],
         pool_id == "virtue08" ~ "virtue06",
         pool_id == "virtue09" ~ "virtue07",
         pool_id %in% c("virtue06", "virtue07") ~ NA_character_,
@@ -791,7 +809,7 @@ table_deletion_log_summary <- summary_base %>%
       substantive_action == "revised" ~ "revised",
       !is.na(structural_action) & structural_action == "deleted" ~ "deleted_structural",
       !is.na(structural_action) & structural_action == "retained_despite_flag" ~ "retained",
-      pool_id == "utilitarian10" | pool_id == "deontology06" ~ "not_fielded_study3",
+      pool_id %in% c("contractualist07", "utilitarian05", "deontology06") ~ "removed_before_study3",
       in_mplus_final ~ "retained",
       TRUE ~ "not_in_final_set"
     ),

@@ -5,7 +5,7 @@
 #
 # Assumption: uses outputs_prepareData/questionnaire.rds as-is (N = 297);
 # no additional IER exclusion in this script (same as order_effects_analysis.R).
-# Final retained item set from secondOrder_ESTA.inp (41 items).
+# Final retained item set from secondOrder_ESTA.inp (39 items).
 
 script_dir <- tryCatch(
   dirname(normalizePath(sys.frame(1)$ofile)),

@@ -1,0 +1,7 @@
+"sample_a","sample_b","n_a","n_b","n_shared_ids"
+"Study 1 (raw sessions)","Study 2",137,92,0
+"Study 1 (raw sessions)","Study 3",137,297,4
+"Study 1 (raw sessions)","Study 4",137,579,1
+"Study 2","Study 3",92,297,7
+"Study 2","Study 4",92,579,0
+"Study 3","Study 4",297,579,0

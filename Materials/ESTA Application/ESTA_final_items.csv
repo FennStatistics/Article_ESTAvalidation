@@ -1,42 +1,40 @@
-ethical_theory,item_id,negative_pole_left,positive_pole_right
-Relativism,relativist01,is culturally unacceptable,is culturally acceptable
-Relativism,relativist02,is unacceptable to my family,is acceptable to my family
-Relativism,relativist03,is traditionally unacceptable,is traditionally acceptable
-Relativism,relativist04,is individually unacceptable,is individually acceptable
-Relativism,relativist05,is unacceptable to people I most admire,is acceptable to people I most admire
-Contractualism,contractualist01,is unjust,is just
-Contractualism,contractualist02,is unfair,is fair
-Contractualism,contractualist03,works against implicit moral conventions,supports implicit moral conventions
-Contractualism,contractualist04,violates important social norms,does not violate important social norms
-Contractualism,contractualist05,does not result in an equal distribution of good and bad,results in an equal distribution of good and bad
-Contractualism,contractualist06,violates my ideas of fairness,does not violate my ideas of fairness
-Hedonism,hedonism01,is personally unsatisfactory,is personally satisfactory
-Hedonism,hedonism02,is not in the best interests of my person,is in the best interests of my person
-Hedonism,hedonism03,minimizes my pleasure,maximizes my pleasure
-Hedonism,hedonism04,is a hindrance to a good personal life,promotes a good personal life
-Hedonism,hedonism05,harms my health,promotes my health
-Hedonism,hedonism06,harms my freedom,promotes my freedom
-Utilitarianism,utilitarian01,provides the least utility for society,provides the greatest utility for society
-Utilitarianism,utilitarian02,minimizes benefits for society,maximizes benefits for society
-Utilitarianism,utilitarian03,maximizes harm for society,minimizes harm for society
-Utilitarianism,utilitarian04,tends overall to be bad for society,tends overall to be good for society
-Utilitarianism,utilitarian05,is not OK if actions can be justified by their consequences for society,is OK if actions can be justified by their consequences for society
-Utilitarianism,utilitarian06,leads to the least good for the greatest number,leads to the greatest good for the greatest number
-Utilitarianism,utilitarian07,leads to the greatest ill for the greatest number,leads to the least ill for the greatest number
-Utilitarianism,utilitarian08,results in a negative cost-benefit ratio for society,results in a positive cost-benefit ratio for society
-Utilitarianism,utilitarian09,is inefficient for society,is efficient for society
-Utilitarianism,utilitarian10,leads to future harm for society,provides for future benefit society
-Deontology,deontology01,harms the autonomy of users,promotes the autonomy of users
-Deontology,deontology02,obliges a certain immoral behaviour,obliges a certain moral behaviour
-Deontology,deontology03,is not morally right,is morally right
-Deontology,deontology04,goes against an important moral rule by which I live,does not go against an important moral rule by which I live
-Deontology,deontology05,implies a moral obligation to act otherwise,implies no moral obligation to act otherwise
-Deontology,deontology06,attacks the intrinsic value of nature,protects the intrinsic value of nature
-Deontology,deontology07,attacks the value of the cultural environment,protects the value of the cultural environment
-Virtue Ethics,virtue01,is developed by someone who has wrong motivations,is developed by someone who has good motivations
-Virtue Ethics,virtue02,is developed by someone who has wrong desires,is developed by someone who has good desires
-Virtue Ethics,virtue03,is developed by someone who has a bad character,is developed by someone who has a good character
-Virtue Ethics,virtue04,is developed by someone who is not prudent,is developed by someone who is prudent
-Virtue Ethics,virtue05,is developed by someone who is not reasonable,is developed by someone who is reasonable
-Virtue Ethics,virtue06,is developed by someone who is insensitive to interactions with society,is developed by someone who is sensitive to interactions with society
-Virtue Ethics,virtue07,is developed by someone who is acting on ill intentions,is developed by someone who is acting on good intentions
+ethical_theory,item_id,negative_pole_left,positive_pole_right,study3_4_variable
+Relativism,relativist01,is unacceptable to my culture,is acceptable to my culture,relativist01
+Relativism,relativist02,is unacceptable to my family,is acceptable to my family,relativist02
+Relativism,relativist03,is unacceptable to my traditions,is acceptable to my traditions,relativist03
+Relativism,relativist04,is unacceptable for myself,is acceptable for myself,relativist04
+Relativism,relativist05,is unacceptable to people I most admire,is acceptable to people I most admire,relativist05
+Contractualism,contractualist01,is unjust,is just,contractualist01
+Contractualism,contractualist02,is unfair,is fair,contractualist02
+Contractualism,contractualist03,works against implicit moral conventions,supports implicit moral conventions,contractualist03
+Contractualism,contractualist04,violates important social norms,does not violate important social norms,contractualist04
+Contractualism,contractualist05,does not result in an equal distribution of good and bad,results in an equal distribution of good and bad,contractualist05
+Contractualism,contractualist06,violates my ideas of fairness,does not violate my ideas of fairness,contractualist06
+Hedonism,hedonism01,is personally unsatisfactory,is personally satisfactory,hedonism01
+Hedonism,hedonism02,is not in the best interests of my person,is in the best interests of my person,hedonism04
+Hedonism,hedonism03,minimizes my pleasure,maximizes my pleasure,hedonism05
+Hedonism,hedonism04,is a hindrance to a good personal life,promotes a good personal life,hedonism06
+Hedonism,hedonism05,harms my health,promotes my health,hedonism07
+Hedonism,hedonism06,harms my freedom,promotes my freedom,hedonism08
+Utilitarianism,utilitarian01,provides the least amount of utility for society,provides the greatest amount of utility for society,utilitarian01
+Utilitarianism,utilitarian02,minimizes benefits for society,maximizes benefits for society,utilitarian02
+Utilitarianism,utilitarian03,maximizes harm for society,minimizes harm for society,utilitarian03
+Utilitarianism,utilitarian04,tends overall to be bad for society,tends overall to be good for society,utilitarian04
+Utilitarianism,utilitarian05,leads to the least good for the greatest number,leads to the greatest good for the greatest number,utilitarian05
+Utilitarianism,utilitarian06,leads to the greatest ill for the greatest number,leads to the least ill for the greatest number,utilitarian06
+Utilitarianism,utilitarian07,results in a negative cost benefit ratio for society,results in a positive cost benefit ratio for society,utilitarian07
+Utilitarianism,utilitarian08,is inefficient for society,is efficient for society,utilitarian08
+Utilitarianism,utilitarian09,leads to future harm for society,leads to future benefit for society,utilitarian09
+Deontology,deontology01,harms the autonomy of users,promotes the autonomy of users,deontology02
+Deontology,deontology02,obliges a certain immoral behavior,obliges a certain moral behavior,deontology03
+Deontology,deontology03,is morally wrong,is morally right,deontology04
+Deontology,deontology04,goes against an important moral rule by which I live,does not go against an important moral rule by which I live,deontology05
+Deontology,deontology05,attacks the intrinsic value of nature,protects the intrinsic value of nature,deontology06
+Deontology,deontology06,attacks the value of the cultural environment,protects the value of the cultural environment,deontology08
+Virtue Ethics,virtue01,is developed by someone who has wrong motivations,is developed by someone who has good motivations,virtue01
+Virtue Ethics,virtue02,is developed by someone who has wrong desires,is developed by someone who has good desires,virtue02
+Virtue Ethics,virtue03,is developed by someone who has a bad character,is developed by someone who has a good character,virtue03
+Virtue Ethics,virtue04,is developed by someone who is not prudent,is developed by someone who is prudent,virtue04
+Virtue Ethics,virtue05,is developed by someone who is not reasonable,is developed by someone who is reasonable,virtue05
+Virtue Ethics,virtue06,is developed by someone who is insensitive to interactions with society,is developed by someone who is sensitive to interactions with society,virtue08
+Virtue Ethics,virtue07,is developed by someone who is acting on ill intentions,is developed by someone who is acting on good intentions,virtue09

@@ -21,7 +21,7 @@ Folder-level notes: [Analyses/readme.md](Analyses/readme.md), [Materials/readme.
 
 ## Analyses explained
 
-Pipelines are numbered `1_`–`4_` chronologically. The article’s **three validation studies** correspond to folders **2, 3, and 4** (combined N = 1106). Folder **1** is a scenario pretest that supports the design but is not one of those three studies.
+Pipelines are numbered `1_`–`4_` chronologically and correspond one-to-one to the article’s **Studies 1–4** (combined analysed N = 117 + 92 + 297 + 579 = 1085): Study 1 is the scenario pretest, Studies 2–4 cover the substantive, structural and external validity phases. The item-level trail across all stages is in [`Materials/Item Crosswalk/`](Materials/Item%20Crosswalk/).
 
 ### Scoping review (article §2.1)
 
@@ -29,11 +29,11 @@ Focused mapping of quantitative ethics scales in the lineage of Reidenbach & Rob
 
 ### Study 1 — Scenario pretests (`1_pretestingScenarios`)
 
-Pilots of scenario texts for Nano-Pat-Parka, HomeMate (social robot), and Stratospheric Aerosol Injection (SAI; descriptive and narrative framings). Analyses check understandability and related pretest criteria (including affective imagery) so scenarios are suitable for later ESTA administration. Entry point: `Analyses/1_pretestingScenarios/pretests_ethicScale_SAI_studies.Rmd`.
+**N = 117** (27 Nano-Pat-Parka, 30 SAI descriptive, 30 SAI narrative, 30 HomeMate) after excluding incomplete sessions. Pilots of scenario texts for Nano-Pat-Parka, HomeMate (social robot), and Stratospheric Aerosol Injection (SAI; descriptive and narrative framings). Analyses check understandability and related pretest criteria (including affective imagery) so scenarios are suitable for later ESTA administration. Entry point: `Analyses/1_pretestingScenarios/pretests_ethicScale_SAI_studies.Rmd`.
 
 ### Study 2 — Web probing / substantive validity (`2_webProbing`)
 
-**N = 92** Prolific participants evaluated SAI (narrative) and answered category-selection and comprehension probes for **21** selected ESTA items (seven items randomly assigned per person). Pipeline: `01_prepareData.qmd` → `02_analyzeData.qmd` → `03_analyzeDataLLMs.ipynb`. Qualitative probe responses were summarized with **Llama-3.1-70B-Instruct**; the article also reports manual assessment of whether key terms were understood as intended. Outputs live under `Analyses/2_webProbing/output/` (including `output/LLM/`).
+**N = 92** Prolific participants evaluated SAI (narrative) and answered category-selection and comprehension probes for **21** selected ESTA items (seven items randomly assigned per person). Pipeline: `01_prepareData.qmd` → `02_analyzeData.qmd` → `03_analyzeDataLLMs.ipynb`. Qualitative probe responses were summarized with **Llama-3.3-70B-Instruct** (Hugging Face router / Together AI, temperature 0; the same model was used for the human-coding audit rerun); the article also reports manual assessment of whether key terms were understood as intended. Outputs live under `Analyses/2_webProbing/output/` (including `output/LLM/`).
 
 ### Study 3 — Structural validity (`3_factor_IRT_Analyses`)
 
