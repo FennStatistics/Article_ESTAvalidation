@@ -6,7 +6,7 @@ by Julius Fenn, Philipp Höfele, Paul Sölder, Markus Langer, Andrea Kiesel
 
 This repository provides open **materials and analysis pipelines** for the Ethics Scale for Technology Assessment (**ESTA**): a multidimensional survey instrument that measures how people evaluate the moral acceptability of emerging technologies through six ethical perspectives (deontology, utilitarianism, hedonism, virtue ethics, contractualism, and relativism). It accompanies the manuscript currently under review at *Technology in Society* (TECHIS-D-26-01212).
 
-For a detailed map of folders to manuscript sections (§2.1 scoping review; §3 validation), see **[structureProject.md](structureProject.md)**.
+The final validated **39-item** ESTA and a guide for using it are in [`Materials/ESTA Application/`](Materials/ESTA%20Application/).
 
 
 ## Folder structure
@@ -25,7 +25,7 @@ Pipelines are numbered `1_`–`4_` chronologically and correspond one-to-one to 
 
 ### Scoping review (article §2.1)
 
-Focused mapping of quantitative ethics scales in the lineage of Reidenbach & Robin’s Multidimensional Ethics Scale (citation-anchored eligibility). Search yielded 906 records; after screening, **40 studies** were included. Repository contents include the Rayyan-derived database, findings spreadsheets (included articles, ethics scales identified, additional related sources), and R code for tables and exploratory text outputs (e.g., wordclouds, bigram helpers, LDA experiments).
+Focused mapping of quantitative ethics scales in the lineage of Reidenbach & Robin’s Multidimensional Ethics Scale (citation-anchored eligibility). Search yielded 906 records; after screening, **40 studies** were included. Repository contents include the Rayyan-derived database, findings spreadsheets (included articles, ethics scales identified, additional related sources), the completed PRISMA-ScR checklist, and R code for tables and exploratory text outputs (e.g., wordclouds, bigram helpers, LDA experiments).
 
 ### Study 1 — Scenario pretests (`1_pretestingScenarios`)
 
@@ -33,22 +33,26 @@ Focused mapping of quantitative ethics scales in the lineage of Reidenbach & Rob
 
 ### Study 2 — Web probing / substantive validity (`2_webProbing`)
 
-**N = 92** Prolific participants evaluated SAI (narrative) and answered category-selection and comprehension probes for **21** selected ESTA items (seven items randomly assigned per person). Pipeline: `01_prepareData.qmd` → `02_analyzeData.qmd` → `03_analyzeDataLLMs.ipynb`. Qualitative probe responses were summarized with **Llama-3.3-70B-Instruct** (Hugging Face router / Together AI, temperature 0; the same model was used for the human-coding audit rerun); the article also reports manual assessment of whether key terms were understood as intended. Outputs live under `Analyses/2_webProbing/output/` (including `output/LLM/`).
+**N = 92** Prolific participants evaluated SAI (narrative) and answered category-selection and comprehension probes for **21** selected ESTA items (seven items randomly assigned per person). Pipeline: `01_prepareData.qmd` → `02_analyzeData.qmd` → `03_analyzeDataLLMs.ipynb`. Qualitative probe responses were summarized with **Llama-3.3-70B-Instruct** (Hugging Face router / Together AI, temperature 0; the same model was used for the human-coding audit rerun); the article also reports manual assessment of whether key terms were understood as intended. Outputs live under `Analyses/2_webProbing/output/` (including `output/LLM/`). Revision scripts: `04_saturationAnalysis.R` (vocabulary accumulation) and `05_`–`07_humanCodingAudit_*` (blind human-to-model agreement check).
 
 ### Study 3 — Structural validity (`3_factor_IRT_Analyses`)
 
-**N = 297** participants ethically evaluated **three technologies within subjects** (Nano-Pat-Parka, HomeMate, SAI narrative), presented in randomized order. Analyses cover exploratory factor analysis, confirmatory factor analysis of the six ethical dimensions, item response modeling, reliability, and item retention/deletion across technologies. Pipeline: `01_prepareData.qmd` → `02_analyzeData.qmd` (helpers in `functions/`). Technology presentation order is stored as `techOrderTotal` in the prepared questionnaire file.
+**N = 297** participants ethically evaluated **three technologies within subjects** (Nano-Pat-Parka, HomeMate, SAI narrative), presented in randomized order. Analyses cover exploratory factor analysis, confirmatory factor analysis of the six ethical dimensions, item response modeling, reliability, and item retention/deletion across technologies. Pipeline: `01_prepareData.qmd` → `02_analyzeData.qmd` (helpers in `functions/`). Technology presentation order is stored as `techOrderTotal` in the prepared questionnaire file. Revision scripts: `order_effects_analysis.R`, `discriminant_validity_analysis.R` (AVE, Fornell–Larcker, HTMT2, competing models, bifactor indices), and `09_invariance_technologies.R` (measurement invariance across technologies and SAI formats).
 
 ### Study 4 — External / construct validity (`4_SEM`)
 
-Reanalysis of a Prolific SAI (descriptive) dataset documented in Fenn et al. (2023); after data-quality exclusions, **N = 579**. After a **second-order CFA** (six first-order ethical factors under a general ESTA factor), a **SEM** links ESTA to positive/negative affect, trust, perceived risk and benefit, and acceptability. Data preparation: `Analyses/4_SEM/01_prepareData.qmd`. Primary model files: `Analyses/4_SEM/output/secondOrder_ESTA.inp` and `SEM_ESTA.inp` (Mplus); related projects also under `Analyses/JASP/`.
+Reanalysis of a Prolific SAI (descriptive) dataset documented in Fenn et al. (2023); after data-quality exclusions, **N = 579**. After a **second-order CFA** (six first-order ethical factors under a general ESTA factor), a **SEM** links ESTA to positive/negative affect, trust, perceived risk and benefit, and acceptability. Data preparation: `Analyses/4_SEM/01_prepareData.qmd`. Primary model files: `Analyses/4_SEM/output/secondOrder_ESTA.inp` and `SEM_ESTA.inp` (Mplus); related projects also under `Analyses/JASP/`. `02_discriminantExternal.R` (lavaan) tests discriminant validity of the ESTA factors against the neighbouring constructs.
+
+### Additional tests (`5_additionalTests`)
+
+Revision analyses outside the four pipelines: item crosswalk and item deletion log, Prolific participant overlap between studies, and the comparison of SAI narrative vs. descriptive scores. See [`Analyses/5_additionalTests/README.md`](Analyses/5_additionalTests/README.md).
 
 ### Software stack
 
 | Component | Use |
 |-----------|-----|
 | R + Quarto / R Markdown | Data preparation and most psychometric analyses |
-| lavaan, psych, mirt | CFA / EFA / IRT (Study 3) |
+| lavaan, semTools, psych, mirt | CFA / EFA / IRT, discriminant validity, invariance (Studies 3–4) |
 | Mplus | Second-order CFA and SEM (Study 4) |
 | JASP | Supplementary SEM / EFA projects |
 | lab.js + JATOS | Online study delivery |
