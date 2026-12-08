@@ -679,7 +679,9 @@ for (tech in names(datasets)) {
         fli_sub <- fli_sub %>%
           mutate(
             technology = tech,
-            omega_HS = pmax(Omega - OmegaH, 0)
+            # BifactorIndicesCalculator: for specific factors, OmegaH already is
+            # omega_HS = (sum lambda_S)^2 / total subscale variance (Rodriguez et al., 2016)
+            omega_HS = OmegaH
           )
         bifactor_rows[[length(bifactor_rows) + 1]] <- fli_sub
         for (k in seq_len(nrow(fli_sub))) {
@@ -922,7 +924,7 @@ if (nrow(table_bifactor_subscale_reliability) > 0) {
     table_bifactor_study3, "table_bifactor_subscale_reliability",
     title = "Bifactor subscale reliability (omega_HS) — Study 3",
     notes = c(
-      "M5 bifactor model; omega_HS = Omega - OmegaH per subfactor (Rodriguez et al., 2016).",
+      "M5 bifactor model; omega_HS = OmegaH of each specific factor (BifactorIndicesCalculator; Rodriguez et al., 2016).",
       "ECV_SS = explained common variance specific to subscale."
     )
   )
