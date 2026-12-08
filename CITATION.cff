@@ -1,4 +1,4 @@
-cff-version: 1.2.1
+cff-version: 1.2.0
 message: "If you use these materials or analyses, please cite the manuscript as below."
 type: dataset
 title: "Development and Validation of an Empirical Ethics Scale for Technology Assessment"
@@ -16,7 +16,8 @@ authors:
 abstract: "Open materials and analysis pipelines for the Ethics Scale for Technology Assessment (ESTA). Manuscript under review at Technology in Society (TECHIS-D-26-01212)."
 url: "https://github.com/FennStatistics/Article_ESTAvalidation"
 repository-code: "https://github.com/FennStatistics/Article_ESTAvalidation"
-year: 2026
+version: "v1.1-R2"
+date-released: "2026-12-08"
 license: GPL-3.0
 preferred-citation:
   type: unpublished
