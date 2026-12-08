@@ -2,6 +2,8 @@
 
 by Julius Fenn, Philipp Höfele, Paul Sölder, Markus Langer, Andrea Kiesel
 
+[![DOI](https://zenodo.org/badge/github/975368211.svg)](https://doi.org/10.5281/zenodo.24980452)
+
 ---
 
 This repository provides open **materials and analysis pipelines** for the Ethics Scale for Technology Assessment (**ESTA**): a multidimensional survey instrument that measures how people evaluate the moral acceptability of emerging technologies through six ethical perspectives (deontology, utilitarianism, hedonism, virtue ethics, contractualism, and relativism). It accompanies the manuscript currently under review at *Technology in Society* (TECHIS-D-26-01212).
@@ -94,3 +96,5 @@ BibTeX:
   url    = {https://github.com/FennStatistics/Article_ESTAvalidation}
 }
 ```
+
+Archived materials and analyses (Zenodo): https://doi.org/10.5281/zenodo.24980452

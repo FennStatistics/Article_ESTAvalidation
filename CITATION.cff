@@ -17,6 +17,7 @@ abstract: "Open materials and analysis pipelines for the Ethics Scale for Techno
 url: "https://github.com/FennStatistics/Article_ESTAvalidation"
 repository-code: "https://github.com/FennStatistics/Article_ESTAvalidation"
 version: "v1.1-R2"
+doi: "10.5281/zenodo.24980452"
 date-released: "2026-12-08"
 license: GPL-3.0
 preferred-citation:
